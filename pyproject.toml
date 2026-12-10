@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "container-image-gc-cutover-validator"
+version = "1.0.0"
+description = "Concurrency-safe container image GC cutover coordinator and deterministic SLO validator"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Feedback Task" }]
+dependencies = []
+
+[project.scripts]
+container-image-gc-validator = "container_image_gc_validator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["container_image_gc_validator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"
+
+[tool.unittest]
+start-directory = "tests"
+pattern = "test_*.py"
